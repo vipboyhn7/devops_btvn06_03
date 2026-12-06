@@ -1,0 +1,22 @@
+# Maven build output
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Java
+*.class
+*.jar
+*.log
+hs_err_pid*
+
+# Environment and local configuration
+.env
+.env.*
+*.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
