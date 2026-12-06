@@ -6,10 +6,10 @@ services:
       POSTGRES_DB: banking_db
       POSTGRES_USER: banking
       POSTGRES_PASSWORD: banking
-    ports:
-      - "5432:5432"
     volumes:
-      - banking-data:/var/lib/postgresql/data
+      - pg-data:/var/lib/postgresql/data
+    networks:
+      - banking-network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U banking -d banking_db"]
       interval: 5s
@@ -31,7 +31,13 @@ services:
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
     ports:
       - "8080:8080"
+    networks:
+      - banking-network
     restart: on-failure
 
 volumes:
-  banking-data:
+  pg-data:
+
+networks:
+  banking-network:
+    driver: bridge
